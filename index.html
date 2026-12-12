@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pumpkin Sort — визуализатор сортировок</title>
+  <meta name="description" content="Визуализатор алгоритмов сортировки: 448 чисел складываются в пиксельную тыкву, и по мере сортировки из шума собирается её улыбка." />
+  <meta property="og:title" content="Pumpkin Sort — визуализатор сортировок" />
+  <meta property="og:description" content="8 алгоритмов сортировки на пиксельной тыкве из 448 чисел." />
+  <meta property="og:image" content="https://chillxrust1k.github.io/pumpkin/docs/preview.png" />
+  <meta name="theme-color" content="#0c0702" />
+  <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body data-mode="steps">
+<div class="app">
+  <aside class="sidebar">
+    <header class="brand">
+      <h1 class="title">🎃 Pumpkin Sort</h1>
+      <p class="tagline">Визуализатор сортировок: 448 чисел, одна тыква.</p>
+    </header>
+
+    <section class="panel">
+      <div class="seg" role="radiogroup" aria-label="Режим">
+        <label><input type="radio" name="mode" value="steps" checked /><span>По шагам</span></label>
+        <label><input type="radio" name="mode" value="boom" /><span>Взрыв</span></label>
+      </div>
+
+      <div class="control only-steps">
+        <label for="algo">Алгоритм</label>
+        <select id="algo"></select>
+      </div>
+
+      <div class="control only-steps">
+        <label for="speed">Скорость <output id="speed-readout"></output></label>
+        <input id="speed" type="range" min="0" max="7" step="1" value="4" />
+      </div>
+
+      <div class="buttons">
+        <button id="sort" class="primary">Сортировать</button>
+        <div class="row">
+          <button id="step" class="ghost only-steps" title="Один шаг алгоритма">Шаг</button>
+          <button id="generate" class="ghost" title="Новые случайные числа">Новая тыква</button>
+        </div>
+        <button id="reset" class="ghost danger" title="Остановить и разбить тыкву">Разбить</button>
+      </div>
+    </section>
+
+    <section class="panel algo-card">
+      <div class="algo-head">
+        <h2 id="algo-name">—</h2>
+        <span id="algo-complexity" class="badge">—</span>
+      </div>
+      <p id="algo-about"></p>
+      <dl class="stats">
+        <div><dt>элементов</dt><dd id="stat-n">0</dd></div>
+        <div><dt>сравнений</dt><dd id="stat-cmp">0</dd></div>
+        <div><dt id="stat-swp-label">перестановок</dt><dd id="stat-swp">0</dd></div>
+      </dl>
+      <p class="legend"><i class="sw sw-cmp"></i>сравнение <i class="sw sw-swp"></i>перестановка / запись</p>
+    </section>
+
+    <details class="panel view">
+      <summary>Вид</summary>
+      <div class="control">
+        <label for="depth-range">Дистанция (Z) <output id="depth-readout"></output></label>
+        <input id="depth-range" type="range" min="-1200" max="0" step="10" value="0" />
+      </div>
+    </details>
+
+    <footer class="foot">
+      <a href="https://github.com/chillxrust1k/pumpkin" target="_blank" rel="noopener">Исходный код на GitHub</a>
+    </footer>
+  </aside>
+
+  <main class="stage">
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="fx-layer" aria-hidden="true"></div>
+    <div id="table-container"></div>
+  </main>
+</div>
+</body>
+</html>
